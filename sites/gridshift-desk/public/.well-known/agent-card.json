@@ -1,0 +1,20 @@
+{
+  "name": "GridShift Desk",
+  "description": "Carbon-aware cloud compute FinOps planner running a 4-agent Open Agentic Web network in the browser with deny-by-default sly_data privacy boundaries and live cross-origin CarbonPulse Oracle verification.",
+  "version": "1.0.0",
+  "protocols": ["open-agentic-web-mvp-0.3"],
+  "endpoints": {
+    "manifest": "/agent-manifest.json",
+    "network": "/gridshift_desk.network.json",
+    "actionBridge": "/bridge/action-bridge.html",
+    "health": "/api/health"
+  },
+  "capabilities": [
+    "get_desk_state",
+    "get_workload_presets",
+    "inspect_privacy_boundary",
+    "configure_workload",
+    "simulate_pareto_plan",
+    "commit_shift_schedule"
+  ]
+}

@@ -1,0 +1,7 @@
+FROM node:24-slim
+WORKDIR /app
+COPY shared ./shared
+COPY sites/carbonpulse-oracle ./sites/carbonpulse-oracle
+ENV PORT=8080
+EXPOSE 8080
+CMD ["node", "sites/carbonpulse-oracle/server.mjs"]

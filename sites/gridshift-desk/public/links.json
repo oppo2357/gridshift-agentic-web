@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "gridshift_desk": {
+      "carbon_oracle": "__PEER_ORIGIN__/carbon_oracle"
+    }
+  }
+}

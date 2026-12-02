@@ -1,0 +1,19 @@
+{
+  "name": "CarbonPulse Oracle",
+  "description": "Independent Open Agentic Web & MCP verification peer computing physics-grounded 48h cloud datacenter grid carbon intensity from live Open-Meteo solar/wind forecasts and issuing SHA-256 Scope 2 Carbon Seals.",
+  "version": "1.0.0",
+  "protocols": ["open-agentic-web-mvp-0.3", "mcp-jsonrpc-2.0"],
+  "endpoints": {
+    "manifest": "/agent-manifest.json",
+    "network": "/carbon_oracle.network.json",
+    "actionBridge": "/bridge/action-bridge.html",
+    "mcp": "/mcp",
+    "health": "/api/health"
+  },
+  "capabilities": [
+    "list_cloud_regions",
+    "get_region_carbon_forecast",
+    "compare_regions_live",
+    "issue_carbon_seal"
+  ]
+}

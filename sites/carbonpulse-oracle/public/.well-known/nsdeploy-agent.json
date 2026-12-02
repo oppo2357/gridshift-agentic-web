@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent/v1",
+  "manifest": "/agent-manifest.json",
+  "networks": ["carbon_oracle"],
+  "mcp": "/mcp",
+  "action_bridge": "/bridge/action-bridge.html"
+}

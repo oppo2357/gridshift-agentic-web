@@ -1,0 +1,81 @@
+{
+  "brand": "CarbonPulse Oracle",
+  "networks": [
+    {
+      "name": "carbon_oracle",
+      "front_man": "carbon_oracle_assistant",
+      "hocon": "./carbon_oracle.network.json",
+      "description": "Independent live grid carbon intensity and renewable forecast verification peer across 12 global cloud datacenter regions, issuing SHA-256 Scope 2 Carbon Seals.",
+      "tags": [
+        "agentified-website",
+        "climate-compute",
+        "carbon-oracle",
+        "mcp-service"
+      ],
+      "sample_queries": [
+        "Which of the 12 cloud regions has the lowest grid carbon intensity over the next 24 hours for a 6-hour job?",
+        "Check live solar and wind forecasts for us-central1 and europe-west3 for a 4-hour training run.",
+        "Issue a SHA-256 Carbon Verification Seal for running a 6-hour workload in europe-north1 within 24 hours."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "CarbonPulse Oracle is a leaf verification oracle: it calls no external agent peers and shares four read-only live verification actions with every Open Agentic Web caller."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "carbon_oracle",
+    "front_man": "carbon_oracle_assistant",
+    "available": true,
+    "endpoint": "/mcp"
+  },
+  "theme": {
+    "primary": "#0f5c4d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "carbon_oracle",
+        "front_man": "carbon_oracle_assistant",
+        "aliases": [
+          "carbon_oracle",
+          "carbon_oracle_assistant",
+          "carbonpulse_oracle"
+        ],
+        "url": "carbon_oracle"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "hosted",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_cloud_regions",
+      "get_region_carbon_forecast",
+      "compare_regions_live",
+      "issue_carbon_seal"
+    ]
+  }
+}

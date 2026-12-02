@@ -1,0 +1,7 @@
+FROM node:24-slim
+WORKDIR /app
+COPY shared ./shared
+COPY sites/gridshift-desk ./sites/gridshift-desk
+ENV PORT=8080
+EXPOSE 8080
+CMD ["node", "sites/gridshift-desk/server.mjs"]

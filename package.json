@@ -1,0 +1,12 @@
+{
+  "name": "gridshift-agentic-web",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "GridShift Desk + CarbonPulse Oracle: 2-Origin Open Agentic Web MVP 0.3 Federation for Carbon-Aware Cloud Compute FinOps",
+  "scripts": {
+    "start:oracle": "node sites/carbonpulse-oracle/server.mjs",
+    "start:desk": "node sites/gridshift-desk/server.mjs",
+    "test": "node --test tests/federation.test.mjs"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "protocol": "nsdeploy-agent/v1",
+  "manifest": "/agent-manifest.json",
+  "networks": ["gridshift_desk"],
+  "action_bridge": "/bridge/action-bridge.html"
+}

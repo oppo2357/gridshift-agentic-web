@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CarbonPulse Oracle — Live Open Agentic Web Grid Carbon Peer & MCP Service</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">CP</span>
+          <div>
+            <strong>CarbonPulse Oracle</strong>
+            <span class="brand-sub">Open Agentic Web MVP 0.3 Peer · Live /mcp</span>
+          </div>
+        </div>
+        <nav class="nav-links" aria-label="Protocol artifacts">
+          <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+          <a href="./carbon_oracle.network.json" target="_blank" rel="noopener">carbon_oracle.network.json</a>
+          <a href="./mcp" target="_blank" rel="noopener">/mcp</a>
+          <a href="#community-kit">Link This Peer</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent Verification Peer · Zero-Key Live Telemetry</p>
+          <h1>Physics-grounded cloud grid carbon forecasts for any Open Agentic Website.</h1>
+          <p class="lead">
+            CarbonPulse Oracle queries live 48-hour solar irradiance and 100m wind speed from Open-Meteo for 12 global cloud datacenter coordinates, computes hourly gCO<sub>2</sub>eq/kWh via PV thermal-derating and cubic turbine curves, and issues SHA-256 Scope 2 Carbon Seals. Callable by any site via its CORS action bridge or <code>POST /mcp</code>.
+          </p>
+        </div>
+        <div class="hero-stats" id="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">Cleanest Live Region</span>
+            <strong class="stat-value" id="stat-cleanest">Loading…</strong>
+            <span class="stat-meta" id="stat-cleanest-meta">48h live forecast</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Tracked Cloud Regions</span>
+            <strong class="stat-value">12</strong>
+            <span class="stat-meta">48h Open-Meteo hourly</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Interop Surface</span>
+            <strong class="stat-value">4 Tools</strong>
+            <span class="stat-meta">Action Bridge + /mcp</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="live-board-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="live-board-heading">Live 12-Region Grid Carbon Monitor</h2>
+            <p class="muted">Real-time Open-Meteo meteorological telemetry mapped to regional cloud datacenters.</p>
+          </div>
+          <div class="controls-inline">
+            <label>
+              Duration (h)
+              <input id="oracle-duration" type="number" min="1" max="24" value="6" />
+            </label>
+            <label>
+              Deadline (h)
+              <input id="oracle-deadline" type="number" min="4" max="48" value="24" />
+            </label>
+            <button id="btn-refresh-oracle" class="btn-primary" type="button">Refresh Live Grid</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>Grid Operator</th>
+                  <th>Now</th>
+                  <th>Best Window</th>
+                  <th>Clean %</th>
+                  <th>Shift</th>
+                </tr>
+              </thead>
+              <tbody id="regions-tbody">
+                <tr><td colspan="6" class="muted">Fetching live Open-Meteo telemetry across 12 datacenter coordinates…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="detail-pane">
+            <div class="detail-header">
+              <div>
+                <h3 id="detail-region-title">Select a region</h3>
+                <p class="muted" id="detail-region-sub">Click any row to inspect the 48-hour solar/wind curve and issue a SHA-256 Scope 2 Seal.</p>
+              </div>
+              <button id="btn-issue-seal" class="btn-secondary" type="button">Issue SHA-256 Seal</button>
+            </div>
+            <div id="forecast-chart" class="chart-box" aria-label="48-hour grid carbon intensity chart"></div>
+            <div id="seal-output" class="seal-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="community-kit" class="panel" aria-labelledby="community-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="community-heading">Connect Any Open Agentic Website to CarbonPulse Oracle</h2>
+            <p class="muted">Shared community peer service — copy these snippets to call <code>carbon_oracle</code> cross-origin from your own site or MCP client.</p>
+          </div>
+          <button id="btn-copy-snippet" class="btn-secondary" type="button">Copy links.json Snippet</button>
+        </div>
+        <div class="kit-grid">
+          <div class="code-card">
+            <h3>1. Peer Network URL &amp; links.json</h3>
+            <pre id="kit-links-json"></pre>
+          </div>
+          <div class="code-card">
+            <h3>2. Direct MCP JSON-RPC 2.0 (CORS Enabled)</h3>
+            <pre id="kit-mcp-curl"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask CarbonPulse Oracle (2-Agent Neuro SAN Network)</h2>
+        <p class="muted">
+          Runs <code>carbon_oracle_assistant</code> and <code>grid_physics_analyst</code> in your browser with your chosen LLM router (Mozilla Otari, OpenRouter, or OpenAI).
+        </p>
+        <p id="assistant-status" class="status-line" role="status">Connecting the Open Agentic Web runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GridShift Desk — Carbon-Aware Cloud Compute FinOps on the Open Agentic Web</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">GS</span>
+          <div>
+            <strong>GridShift Desk</strong>
+            <span class="brand-sub">Open Agentic Web MVP 0.3 · 4-Agent Federation</span>
+          </div>
+        </div>
+        <nav class="nav-links" aria-label="Protocol artifacts">
+          <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+          <a href="./gridshift_desk.network.json" target="_blank" rel="noopener">gridshift_desk.network.json</a>
+          <a href="./links.json" target="_blank" rel="noopener">links.json</a>
+          <a id="peer-origin-link" href="#" target="_blank" rel="noopener">CarbonPulse Peer</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">2-Origin Open Agentic Web Federation · Zero-Key Live Mode + BYOK</p>
+          <h1>Shift AI training &amp; batch compute to clean, low-cost cloud windows without leaking internal budgets.</h1>
+          <p class="lead">
+            GridShift Desk runs a 4-agent Neuro SAN network in your browser. Confidential FinOps metadata (<code>projectCode</code>, <code>costCenter</code>, <code>budgetCapUsd</code>) stays strictly inside deny-by-default <code>sly_data</code>, while live 48-hour solar/wind grid verification and SHA-256 Scope 2 Carbon Seals are delegated cross-origin to <strong>CarbonPulse Oracle</strong> only after your explicit consent.
+          </p>
+        </div>
+        <div class="arch-card">
+          <h3>Trust Boundary Architecture</h3>
+          <ul>
+            <li><strong>Origin 1 (This Tab):</strong> FinOps cost math, Pareto optimizer, local <code>sly_data</code>, user-confirmed dispatch ledger.</li>
+            <li><strong>Consent Gate:</strong> 140-char preview &amp; redaction diff before any external contact.</li>
+            <li><strong>Origin 2 (CarbonPulse Peer):</strong> Live Open-Meteo 48h solar/wind physics + CORS <code>/mcp</code> + SHA-256 Carbon Seals.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="planner-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="planner-heading">1. Configure Compute Workload &amp; Private FinOps Boundary</h2>
+            <p class="muted">Compare live multi-region carbon windows &amp; USD compute cost across global datacenters.</p>
+          </div>
+          <button id="btn-run-plan" class="btn-primary" type="button">Plan &amp; Verify via CarbonPulse Peer →</button>
+        </div>
+
+        <form id="workload-form" class="form-grid" onsubmit="return false;">
+          <div class="form-col">
+            <h3>Public Scheduling Parameters (Allowed Outbound)</h3>
+            <label>
+              Hardware Workload Preset
+              <select id="wl-preset"></select>
+            </label>
+            <div class="two-col">
+              <label>IT Power Load (kW)<input id="wl-power" type="number" step="0.1" min="0.1" value="10.2" /></label>
+              <label>Base Rate (USD/hr)<input id="wl-rate" type="number" step="0.5" min="0.5" value="32.0" /></label>
+            </div>
+            <div class="two-col">
+              <label>Job Duration (hours)<input id="wl-duration" type="number" min="1" max="24" value="6" /></label>
+              <label>SLA Deadline (hours)<input id="wl-deadline" type="number" min="4" max="48" value="24" /></label>
+            </div>
+            <fieldset class="regions-fieldset">
+              <legend>Candidate Cloud Regions (12 Live Open-Meteo Datacenters)</legend>
+              <div id="region-checkboxes" class="region-chips"></div>
+            </fieldset>
+          </div>
+
+          <div class="form-col private-col">
+            <h3>Browser-Local <code>sly_data</code> (Never Sent to Peers)</h3>
+            <p class="muted" style="margin-bottom:10px;">
+              Used solely inside your browser to enforce budget caps and tag your local Scope 2 ledger.
+            </p>
+            <label>Internal Project Code<input id="wl-project" type="text" value="LLM-TRAIN-Q4" /></label>
+            <label>Internal Cost Center<input id="wl-costcenter" type="text" value="CC-4190-AI-RES" /></label>
+            <label>Local Budget Cap (USD)<input id="wl-budget" type="number" step="10" min="5" value="220" /></label>
+
+            <div class="boundary-box">
+              <h4>Live <code>sly_data</code> Redaction Preview</h4>
+              <div id="privacy-preview"></div>
+            </div>
+          </div>
+        </form>
+
+        <div id="peer-consent-card" class="consent-card hidden" role="region" aria-label="Cross-origin peer consent">
+          <h3>Cross-Origin Peer Consent Required (MVP Profile 0.3)</h3>
+          <p id="consent-summary"></p>
+          <pre id="consent-diff"></pre>
+          <div class="consent-actions">
+            <button id="btn-consent-once" class="btn-primary" type="button">Allow Once</button>
+            <button id="btn-consent-always" class="btn-secondary" type="button">Always Allow This Origin (Session)</button>
+            <button id="btn-consent-decline" class="btn-decline" type="button">Decline</button>
+          </div>
+        </div>
+
+        <p id="plan-status" class="status-line" role="status"></p>
+      </section>
+
+      <section id="results-section" class="panel hidden" aria-labelledby="results-heading">
+        <h2 id="results-heading">2. Live Multi-Region Cost vs. Carbon Pareto Frontier</h2>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Cleanest Verified Region</span>
+            <strong class="kpi-value" id="kpi-cleanest">-</strong>
+            <span class="kpi-sub" id="kpi-cleanest-sub"></span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Lowest Compute Cost</span>
+            <strong class="kpi-value" id="kpi-cheapest">-</strong>
+            <span class="kpi-sub" id="kpi-cheapest-sub"></span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pareto-Optimal Options</span>
+            <strong class="kpi-value" id="kpi-pareto">-</strong>
+            <span class="kpi-sub" id="kpi-pareto-sub"></span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Scope 2 Carbon Seal</span>
+            <strong class="kpi-value" id="kpi-seal">-</strong>
+            <span class="kpi-sub" id="kpi-seal-sub"></span>
+          </div>
+        </div>
+
+        <div class="results-split">
+          <div id="pareto-chart" class="chart-card"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Region</th>
+                  <th>Optimal Window (UTC)</th>
+                  <th>Scope 2 CO<sub>2</sub>e</th>
+                  <th>Cost &amp; Energy</th>
+                  <th>Dispatch</th>
+                </tr>
+              </thead>
+              <tbody id="pareto-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="ledger-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="ledger-heading">3. Scope 2 Dispatch Ledger &amp; Live Protocol Inspector</h2>
+            <p class="muted">User-owned writes stay browser-local and bind every dispatch to a Web Crypto verified CarbonPulse Seal.</p>
+          </div>
+          <button id="btn-export-ledger" class="btn-secondary" type="button">Export Audit JSON</button>
+        </div>
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Receipt ID</th>
+                <th>Project / Cost Center</th>
+                <th>Region</th>
+                <th>Scheduled Window</th>
+                <th>Verified Impact</th>
+                <th>Carbon Seal</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+        <h3 style="margin:0 0 6px;font-size:14px;">Observable Execution &amp; Trust-Boundary Trace (Zero Secrets Logged)</h3>
+        <pre id="protocol-trace" class="trace-box"></pre>
+      </section>
+
+      <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">4. Interactive 4-Agent Open Agentic Web Assistant (BYOK)</h2>
+        <p class="muted">
+          Runs <code>gridshift_architect</code>, <code>workload_finops_analyst</code>, and <code>privacy_boundary_guard</code> in this browser, delegating cross-origin to <code>CarbonPulse Oracle</code> after consent. Your LLM key stays strictly in this browser.
+        </p>
+        <p id="assistant-status" class="status-line" role="status">Connecting the Open Agentic Web runtime…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="commit-dialog" class="assistant-review">
+      <h2>Commit this carbon-aware compute schedule?</h2>
+      <p>Review the verified Scope 2 parameters before writing to your browser-local Dispatch Ledger.</p>
+      <dl id="commit-dialog-details"></dl>
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <button id="btn-confirm-commit" class="btn-primary" type="button">Commit Schedule</button>
+        <button id="btn-cancel-commit" class="btn-secondary" type="button">Cancel</button>
+      </div>
+    </dialog>
+  </body>
+</html>

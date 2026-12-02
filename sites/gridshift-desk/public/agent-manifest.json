@@ -1,0 +1,89 @@
+{
+  "brand": "GridShift Desk",
+  "networks": [
+    {
+      "name": "gridshift_desk",
+      "front_man": "gridshift_architect",
+      "hocon": "./gridshift_desk.network.json",
+      "description": "Carbon-aware cloud compute FinOps planner running a 4-agent Neuro SAN network in the browser. Keeps internal budgets inside deny-by-default sly_data and delegates live grid verification to CarbonPulse Oracle after explicit user consent.",
+      "tags": [
+        "agentified-website",
+        "finops",
+        "carbon-aware-compute",
+        "cross-origin-federation"
+      ],
+      "sample_queries": [
+        "Plan an 8x H100 6-hour training run within a 24-hour deadline across us-central1, europe-north1, and asia-northeast1.",
+        "Ask CarbonPulse Oracle which of our candidate regions has the cleanest grid right now and get a SHA-256 Carbon Seal.",
+        "Show what private sly_data fields stay hidden from external peers when checking live forecasts."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "__PEER_ORIGIN__"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the declared CarbonPulse Oracle verification peer after explicit visitor consent, stripping all sly_data financial fields."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "gridshift_desk",
+    "front_man": "gridshift_architect",
+    "available": false,
+    "reason": "GridShift Desk is a browser-side caller site; its read-only catalog is shared through bridge/action-bridge.html."
+  },
+  "theme": {
+    "primary": "#0f5c4d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "gridshift_desk",
+        "front_man": "gridshift_architect",
+        "aliases": [
+          "gridshift_desk",
+          "gridshift_architect"
+        ],
+        "url": "gridshift_desk"
+      }
+    ],
+    "imports": [
+      {
+        "name": "carbon_oracle",
+        "url": "__PEER_ORIGIN__/carbon_oracle"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "hosted",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "get_workload_presets",
+      "inspect_privacy_boundary",
+      "configure_workload",
+      "simulate_pareto_plan",
+      "commit_shift_schedule"
+    ]
+  }
+}
